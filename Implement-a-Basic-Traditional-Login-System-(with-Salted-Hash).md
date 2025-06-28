@@ -6,12 +6,12 @@ Build a traditional password authentication system with salted hashing. Understa
 
 ## 2. Background & Importance
 
-### Why not store plain passwords?
+### 2.1 Why not store plain passwords?
 
 * Storing plain text passwords is **dangerous** — if the database leaks, all passwords are immediately compromised.
 * Storing **only hashed passwords** improves security but is still vulnerable to **rainbow table attacks** (precomputed hash dictionaries).
 
-### What is Salt and Why?
+### 2.2 What is Salt and Why?
 
 * A **salt** is a **random value added to the password** before hashing.
 * Salt ensures the same password results in different hashes across users.
