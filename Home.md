@@ -92,7 +92,7 @@ To design, implement, and benchmark a secure password-authenticated key exchange
 
 ## 👨‍🎓 About
 
-**Author**: Nischal Khanal
+**Author**: Nischal Khanal, Gajananda Mani Adhikari
 **Program**: Bachelor of Engineering in Information Technology  
 **University**: Pokhara University  
 **Supervisor**: Rabinhood Khadka  
