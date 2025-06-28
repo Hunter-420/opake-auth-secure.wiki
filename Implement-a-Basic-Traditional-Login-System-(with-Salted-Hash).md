@@ -379,10 +379,4 @@ OPAQUE/OPAKE protocols never store password hashes directly. Instead:
 
 ---
 
-Would you like this FAQ to be generated as a wiki page or merged into your Task 2 main wiki?
-
-I can also give you a markdown copy to paste directly.
-
-Once this task is complete and understood, move on to:
-
 > **Task 3:** Simulate password database breach and offline brute-force attack — practical demonstration and benchmarking.
