@@ -1,5 +1,3 @@
-## **2025-05-21 – Problems with Traditional Password Authentication (Research)**
-
 🔗 [Full Wiki Documentation](https://github.com/Hunter-420/opake-auth-secure/wiki/Research-Problems-with-Traditional-Password-Authentication)
 
 ---
