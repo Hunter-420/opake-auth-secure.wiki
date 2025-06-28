@@ -21,7 +21,7 @@ To design, implement, and benchmark a secure password-authenticated key exchange
 
 ## 📌 Project Task List
 
-- [x] 📖 [Research problems with traditional password authentication](./Research-Traditional-Password-Issues)
+- [x] 📖 [Research problems with traditional password authentication](./Research-Problems-with-Traditional-Password-Authentication)
 - [ ] 🧪 [Implement a basic traditional login system (with salted hash)](./Traditional-Login-Implementation)
 - [ ] 🔓 [Simulate password database breach and offline brute-force attack](./Brute-Force-and-Leak-Simulation)
 - [ ] 📚 [Study the OPAQUE protocol (RFC 9380) and flow](./OPAQUE-Protocol-Study)
