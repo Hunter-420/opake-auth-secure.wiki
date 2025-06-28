@@ -21,26 +21,26 @@ To design, implement, and benchmark a secure password-authenticated key exchange
 
 ## 📌 Project Task List
 
-- [ ] 📖 Research problems with traditional password authentication
-- [ ] 🧪 Implement a basic traditional login system (with salted hash)
-- [ ] 🔓 Simulate password database breach and offline brute-force attack
-- [ ] 📚 Study the OPAQUE protocol (RFC 9380) and flow
-- [ ] ✏️ Design OPAKE registration and login message flow diagrams
-- [ ] 🔐 Implement ECC-based key exchange (Curve25519)
-- [ ] 💾 Implement secure registration in OPAKE (Client & Server)
-- [ ] 🔑 Implement secure login in OPAKE (Client & Server)
-- [ ] 🧬 Add support for P-256 curve and compare output
-- [ ] 🧬 Add support for P-384 curve and compare output
-- [ ] 🧠 Benchmark login time (each curve)
-- [ ] 📊 Benchmark CPU and memory usage (pprof or custom logging)
-- [ ] 📡 Benchmark bandwidth/data transferred (request/response sizes)
-- [ ] 🧪 Compare OPAKE and Traditional auth with real metrics
-- [ ] 📘 Document each phase and what you did daily in devlog
-- [ ] 🗂️ Write technical explanation of OPAKE internals in Wiki
-- [ ] 📝 Write conclusions from benchmark and testing
-- [ ] 📚 Prepare final report chapters (Intro, Method, Results, Discussion)
-- [ ] 🎥 Record or prepare demo (CLI or Web-based interaction)
-- [ ] 🧑‍🏫 Prepare slides for presentation and viva
+- [x] 📖 [Research problems with traditional password authentication](./Research-Traditional-Password-Issues)
+- [ ] 🧪 [Implement a basic traditional login system (with salted hash)](./Traditional-Login-Implementation)
+- [ ] 🔓 [Simulate password database breach and offline brute-force attack](./Brute-Force-and-Leak-Simulation)
+- [ ] 📚 [Study the OPAQUE protocol (RFC 9380) and flow](./OPAQUE-Protocol-Study)
+- [ ] ✏️ [Design OPAKE registration and login message flow diagrams](./OPAQUE-Message-Flow-Diagrams)
+- [ ] 🔐 [Implement ECC-based key exchange (Curve25519)](./ECC-Curve25519-Key-Exchange)
+- [ ] 💾 [Implement secure registration in OPAKE (Client & Server)](./OPAQUE-Registration-Implementation)
+- [ ] 🔑 [Implement secure login in OPAKE (Client & Server)](./OPAQUE-Login-Implementation)
+- [ ] 🧬 [Add support for P-256 curve and compare output](./ECC-P256-Support)
+- [ ] 🧬 [Add support for P-384 curve and compare output](./ECC-P384-Support)
+- [ ] 🧠 [Benchmark login time (each curve)](./Login-Time-Benchmark)
+- [ ] 📊 [Benchmark CPU and memory usage (pprof or custom logging)](./CPU-and-Memory-Benchmark)
+- [ ] 📡 [Benchmark bandwidth/data transferred (request/response sizes)](./Bandwidth-Benchmark)
+- [ ] 🧪 [Compare OPAKE and Traditional auth with real metrics](./OPAQUE-vs-Traditional-Comparison)
+- [ ] 📘 [Document each phase and what you did daily in devlog](./Daily-Devlog)
+- [ ] 🗂️ [Write technical explanation of OPAKE internals in Wiki](./OPAQUE-Internals-Explained)
+- [ ] 📝 [Write conclusions from benchmark and testing](./Conclusion-and-Findings)
+- [ ] 📚 [Prepare final report chapters (Intro, Method, Results, Discussion)](./Final-Report-Outline)
+- [ ] 🎥 [Record or prepare demo (CLI or Web-based interaction)](./Demo-Plan)
+- [ ] 🧑‍🏫 [Prepare slides for presentation and viva](./Final-Presentation)
 
 ---
 
