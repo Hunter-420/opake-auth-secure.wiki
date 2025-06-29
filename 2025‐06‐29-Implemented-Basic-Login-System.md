@@ -1,72 +1,60 @@
-## What I Did Today
-
-1. **Studied traditional login systems and how they work in practice.**
-
-   * Understood the flow: User enters a password → password is salted and hashed → stored in a database.
-   * Reviewed how authentication compares a new login password to the stored hash.
-
-2. **Learned how password hashing is implemented in Go.**
-
-   * Used `golang.org/x/crypto/bcrypt` for password hashing.
-   * Created utility functions to register and login users securely.
-
-3. **Designed the login system CLI interface.**
-
-   * Simulated registration and login in terminal.
-   * Inputs: username and password.
-   * Outputs: success/failure based on password match.
-
-4. **Implemented salting and hashing logic.**
-
-   * Generated a cryptographically secure 16-byte salt using `crypto/rand`.
-   * Combined salt with password, then hashed the result with `bcrypt`.
-   * Stored `username`, `salt`, and `bcrypt hash` in memory (mock database).
-
-5. **Verified correctness with multiple test users.**
-
-   * Registered multiple users with different passwords.
-   * Tested both correct and incorrect login attempts.
-   * Verified that identical passwords had different hashes due to unique salts.
-
-6. **Documented the task with full code and explanation in the wiki.**
-
-   * ✅ [Task 2 Wiki Page](https://github.com/Hunter-420/opake-auth-secure/wiki/Implement-a-Basic-Traditional-Login-System-%28with-Salted-Hash%29)
+[Full Wiki](https://github.com/Hunter-420/opake-auth-secure/wiki/Implement-a-Basic-Traditional-Login-System-%28with-Salted-Hash%29)
 
 ---
 
-## 🧠 What I Learned
+## 📌 Summary of Work:
 
-* **Salting** ensures that two identical passwords do not result in the same hash.
-* `bcrypt` internally generates its own salt, but we can append external salt manually for simulation purposes.
-* Even with salting and hashing, password databases are vulnerable to offline brute-force if passwords are weak.
-* Password hashing should always use **slow** hash functions like `bcrypt`, `scrypt`, or `argon2`.
+Today I implemented a **basic traditional login system** using password hashing with salt. The goal was to simulate how most systems handle user authentication and how salting strengthens password storage. I built a command-line interface to register and authenticate users, demonstrating both the logic and limitations of traditional password mechanisms.
 
 ---
 
-## 🧪 Problems I Faced
+## 📚 Key Points Covered:
 
-| Problem                                                    | How I Solved It                                                                        |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Unsure where to put the salt                               | Read bcrypt RFCs and decided to manually append salt to password string before hashing |
-| bcrypt returned an error on comparison                     | Used `bcrypt.CompareHashAndPassword()` correctly by converting inputs to byte slices   |
-| Confused between `bcrypt`'s internal salt vs external salt | Realized bcrypt auto-generates salt but we simulated external salt for learning        |
-
----
-
-## 🧭 Tomorrow's Plan
-
-* Simulate a password database breach.
-* Show how an attacker with access to the stored hashes and salts can brute-force weak passwords.
-* Use a password list (like `rockyou.txt`) to simulate cracking.
-* Record time taken and success rate.
+* Implemented password registration using bcrypt.
+* Generated a **cryptographically secure salt** and concatenated it with the user's password.
+* Hashed the salted password using `bcrypt.GenerateFromPassword`.
+* Stored salt and hash in a simulated in-memory database.
+* Implemented login functionality comparing entered credentials to the stored hash using `bcrypt.CompareHashAndPassword`.
+* Demonstrated that identical passwords result in different hashes when different salts are used.
 
 ---
 
-## 🔗 References
+## 🧠 What I Learned:
 
-* 📘 [bcrypt package in Go](https://pkg.go.dev/golang.org/x/crypto/bcrypt)
-* 📘 [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
-* 📘 [NIST SP 800-63B Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
-* 📘 [Understanding Salt, Hash, and Authentication](https://auth0.com/blog/adding-salt-to-hashing-a-better-way-to-store-passwords/)
+* **Salting** prevents precomputed hash attacks (like rainbow tables).
+* **bcrypt** internally salts, but using an external salt helped me understand the salting process in depth.
+* Even with salting, if passwords are weak (e.g., `123456`), attackers can still brute-force them.
+* A secure authentication system must combine salting, strong hash functions, and strong password policies.
+
+---
+
+## 📘 New Concepts Defined:
+
+| Term                       | Explanation                                                                                                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Salt**                   | A random string added to a password before hashing to make identical passwords hash differently. Example: if password = `hello123` and salt = `r4nd0m`, then hashed(`hello123r4nd0m`) will be stored. |
+| **Hash Function**          | A one-way cryptographic function that transforms input into a fixed-length string.                                                                                                                    |
+| **bcrypt**                 | A password hashing function designed to be slow and resistant to brute-force. Automatically handles internal salt, but can also work with external salt for simulation.                               |
+| **CompareHashAndPassword** | bcrypt’s method to verify if a plain password matches a stored hashed password.                                                                                                                       |
+| **Brute-force attack**     | A method where the attacker tries all possible passwords until one works. Slower hashes + salts help mitigate this.                                                                                   |
+
+---
+
+## 📂 Sources Referenced:
+
+* 🔗 [bcrypt Go Documentation](https://pkg.go.dev/golang.org/x/crypto/bcrypt)
+* 🔗 [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+* 🔗 [Auth0: Adding Salt to Hashing](https://auth0.com/blog/adding-salt-to-hashing-a-better-way-to-store-passwords/)
+* 🔗 [NIST Password Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
+
+---
+
+## 🔜 Next Steps:
+
+* Simulate a **password database leak**.
+* Perform an **offline brute-force attack** using a wordlist.
+* Log how long it takes to guess a weak password.
+* Show how **hash-only** systems (without rate limits) are vulnerable to such attacks.
+* Document the attacker’s perspective in a demo to justify the **need for modern PAKE protocols**.
 
 ---
