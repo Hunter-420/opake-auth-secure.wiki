@@ -1,4 +1,4 @@
-[Full Wiki](https://github.com/Hunter-420/opake-auth-secure/wiki/Implement-a-Basic-Traditional-Login-System-%28with-Salted-Hash%29)
+🔗 [Full Wiki Documentation](https://github.com/Hunter-420/opake-auth-secure/wiki/Implement-a-Basic-Traditional-Login-System-%28with-Salted-Hash%29)
 
 ---
 
